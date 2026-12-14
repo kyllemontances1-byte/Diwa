@@ -2500,9 +2500,15 @@ export default function App() {
             e.preventDefault();
             setSettingsOpen(false);
           }}
-          className="text-base sm:text-lg font-bold tracking-tight text-[var(--text-primary)] whitespace-nowrap shrink-0"
+          className="inline-flex items-center gap-2 text-base sm:text-lg font-bold tracking-tight text-[var(--text-primary)] whitespace-nowrap shrink-0"
         >
-          Diwa
+          <img
+            src="/assets/aistudio/Meta_AI_diwa_logo_cutout_20261211_232735_1__04cba67b.png"
+            alt=""
+            aria-hidden="true"
+            className="w-6 h-6 sm:w-7 sm:h-7 object-contain shrink-0"
+          />
+          <span>Diwa</span>
         </a>
 
         <div className="flex items-center gap-2 shrink-0">
