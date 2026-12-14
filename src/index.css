@@ -1,0 +1,180 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+/* Theme Tokens: Obsidian Dark (default), Midnight Slate, Daylight Light */
+:root,
+:root[data-theme="obsidian"] {
+  color-scheme: dark;
+  --bg-canvas: #0b0e14;
+  --bg-header: #0d1119;
+  --bg-surface: #10151f;
+  --bg-surface-alt: #0e131c;
+  --bg-terminal: #0a0d13;
+  --bg-elevated: #161d2b;
+  --bg-hover: #1e2738;
+  --bg-active-tab: #1c2434;
+  --bg-danger-subtle: rgba(127, 29, 29, 0.35);
+  --border-subtle: #1e293b;
+  --border-strong: #334155;
+  --border-danger: rgba(153, 27, 27, 0.7);
+  --text-primary: #f1f5f9;
+  --text-secondary: #cbd5e1;
+  --text-muted: #94a3b8;
+  --text-faint: #64748b;
+  --text-danger: #fca5a5;
+  --text-output: #6ee7b7;
+  --text-status-ok: #34d399;
+  --accent: #fbbf24;
+  --accent-hover: #fcd34d;
+  --accent-fg: #020617;
+  --accent-text: #fbbf24;
+  --accent-subtle: rgba(245, 158, 11, 0.14);
+  --accent-border: rgba(245, 158, 11, 0.45);
+  --syn-keyword: #fbbf24;
+  --syn-custom: #fcd34d;
+  --syn-builtin: #67e8f9;
+  --syn-string: #34d399;
+  --syn-number: #38bdf8;
+  --syn-bool: #fb7185;
+  --syn-type: #a78bfa;
+  --syn-comment: #64748b;
+  --syn-punct: #94a3b8;
+  --caret-color: #fbbf24;
+  --scrollbar-track: #0b0e14;
+  --scrollbar-thumb: #1e293b;
+  --scrollbar-thumb-hover: #334155;
+}
+
+:root[data-theme="midnight"] {
+  color-scheme: dark;
+  --bg-canvas: #0f172a;
+  --bg-header: #131c31;
+  --bg-surface: #162036;
+  --bg-surface-alt: #121b2e;
+  --bg-terminal: #0c1322;
+  --bg-elevated: #1e293b;
+  --bg-hover: #273549;
+  --bg-active-tab: #24324a;
+  --bg-danger-subtle: rgba(127, 29, 29, 0.35);
+  --border-subtle: #283548;
+  --border-strong: #475569;
+  --border-danger: rgba(185, 28, 28, 0.65);
+  --text-primary: #f8fafc;
+  --text-secondary: #cbd5e1;
+  --text-muted: #94a3b8;
+  --text-faint: #64748b;
+  --text-danger: #fca5a5;
+  --text-output: #7dd3fc;
+  --text-status-ok: #4ade80;
+  --accent: #38bdf8;
+  --accent-hover: #7dd3fc;
+  --accent-fg: #020617;
+  --accent-text: #38bdf8;
+  --accent-subtle: rgba(56, 189, 248, 0.14);
+  --accent-border: rgba(56, 189, 248, 0.45);
+  --syn-keyword: #38bdf8;
+  --syn-custom: #7dd3fc;
+  --syn-builtin: #fbbf24;
+  --syn-string: #4ade80;
+  --syn-number: #c084fc;
+  --syn-bool: #fb7185;
+  --syn-type: #a78bfa;
+  --syn-comment: #64748b;
+  --syn-punct: #94a3b8;
+  --caret-color: #38bdf8;
+  --scrollbar-track: #0f172a;
+  --scrollbar-thumb: #283548;
+  --scrollbar-thumb-hover: #475569;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg-canvas: #f8fafc;
+  --bg-header: #ffffff;
+  --bg-surface: #ffffff;
+  --bg-surface-alt: #f1f5f9;
+  --bg-terminal: #ffffff;
+  --bg-elevated: #f1f5f9;
+  --bg-hover: #e2e8f0;
+  --bg-active-tab: #ffffff;
+  --bg-danger-subtle: #fef2f2;
+  --border-subtle: #e2e8f0;
+  --border-strong: #cbd5e1;
+  --border-danger: #fecaca;
+  --text-primary: #0f172a;
+  --text-secondary: #334155;
+  --text-muted: #475569;
+  --text-faint: #64748b;
+  --text-danger: #b91c1c;
+  --text-output: #047857;
+  --text-status-ok: #047857;
+  --accent: #d97706;
+  --accent-hover: #b45309;
+  --accent-fg: #ffffff;
+  --accent-text: #b45309;
+  --accent-subtle: rgba(217, 119, 6, 0.1);
+  --accent-border: rgba(217, 119, 6, 0.45);
+  --syn-keyword: #b45309;
+  --syn-custom: #d97706;
+  --syn-builtin: #0369a1;
+  --syn-string: #047857;
+  --syn-number: #1d4ed8;
+  --syn-bool: #be123c;
+  --syn-type: #6d28d9;
+  --syn-comment: #64748b;
+  --syn-punct: #475569;
+  --caret-color: #b45309;
+  --scrollbar-track: #f1f5f9;
+  --scrollbar-thumb: #cbd5e1;
+  --scrollbar-thumb-hover: #94a3b8;
+}
+
+@layer base {
+  html,
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+  }
+
+  code,
+  pre,
+  textarea.code-editor {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+    font-variant-ligatures: none;
+    font-feature-settings: "liga" 0, "calt" 0;
+  }
+}
+
+/* Custom sleek scrollbars for code & assembly panels */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--scrollbar-track);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--scrollbar-thumb);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--scrollbar-thumb-hover);
+}

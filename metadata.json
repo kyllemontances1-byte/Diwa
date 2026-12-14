@@ -1,0 +1,8 @@
+{
+  "name": "Diwa",
+  "description": "A polyglot programming language and console compiler supporting Tagalog and natural human languages with real machine-code generation.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
