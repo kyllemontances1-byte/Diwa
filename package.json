@@ -4,6 +4,7 @@
   "version": "1.0.0",
   "license": "MIT",
   "type": "module",
+  "main": "electron.cjs",
   "scripts": {
     "dev": "tsx server.ts",
     "start": "node server.ts",
@@ -14,10 +15,14 @@
     "clean": "rm -rf dist server.js",
     "lint": "tsc --noEmit",
     "test": "tsx --test src/compiler/*.test.ts src/components/*.test.ts src/i18n/*.test.ts src/settings/*.test.ts",
-    "test:e2e": "tsx tests/e2e.mjs"
+    "test:e2e": "tsx tests/e2e.mjs",
+    "electron:preview": "npm run build && electron .",
+    "electron:build": "npm run build && electron-builder",
+    "electron:win": "npm run build && electron-builder --win",
+    "electron:mac": "npm run build && electron-builder --mac",
+    "electron:linux": "npm run build && electron-builder --linux"
   },
   "dependencies": {
-    "@google/genai": "^3.9.0",
     "@tailwindcss/vite": "^4.3.3",
     "@vitejs/plugin-react": "^6.1.1",
     "dotenv": "^17.2.3",
@@ -34,10 +39,40 @@
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
     "autoprefixer": "^10.4.21",
+    "electron": "^45.7.0",
+    "electron-builder": "^26.18.0",
     "esbuild": "^0.25.0",
     "playwright": "^1.66.0",
     "tailwindcss": "^4.3.3",
     "tsx": "^4.21.0",
     "typescript": "^7.0.2"
+  },
+  "build": {
+    "appId": "com.diwa.ide",
+    "productName": "Diwa",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/**/*",
+      "electron.cjs",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        "nsis",
+        "portable"
+      ]
+    },
+    "mac": {
+      "target": [
+        "dmg"
+      ]
+    },
+    "linux": {
+      "target": [
+        "AppImage"
+      ]
+    }
   }
 }
